@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENT
+  BARBER
+  ADMIN
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELED
+  NO_SHOW
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  phone        String?
+  role         Role     @default(CLIENT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  schedules          Schedule[]
+  clientAppointments Appointment[] @relation("ClientAppointments")
+  barberAppointments Appointment[] @relation("BarberAppointments")
+}
+
+model Service {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  priceInCents    Int
+  durationMinutes Int
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  appointments Appointment[]
+}
+
+model Schedule {
+  id         String  @id @default(cuid())
+  barberId   String
+  dayOfWeek  Int     // 0 = Domingo ... 6 = Sábado
+  startTime  String  // Ex: "09:00"
+  endTime    String  // Ex: "19:00"
+  breakStart String? // Ex: "12:00"
+  breakEnd   String? // Ex: "13:00"
+
+  barber User @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  @@unique([barberId, dayOfWeek])
+}
+
+model Appointment {
+  id        String            @id @default(cuid())
+  clientId  String
+  barberId  String
+  serviceId String
+  startsAt  DateTime
+  endsAt    DateTime
+  status    AppointmentStatus @default(SCHEDULED)
+  notes     String?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+
+  client  User    @relation("ClientAppointments", fields: [clientId], references: [id], onDelete: Restrict)
+  barber  User    @relation("BarberAppointments", fields: [barberId], references: [id], onDelete: Restrict)
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@index([barberId, startsAt, endsAt])
+  @@index([clientId, startsAt])
+}
