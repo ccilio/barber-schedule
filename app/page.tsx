@@ -30,7 +30,7 @@ async function ServicesGrid() {
               <h3 className="text-lg font-semibold text-zinc-100">
                 {service.name}
               </h3>
-              <span className="shrink-0 rounded-lg bg-amber-500/15 px-2.5 py-1 text-sm font-bold text-amber-400">
+              <span className="shrink-0 px-2.5 py-1 text-sm font-bold text-emerald-400">
                 {formatPrice(service.priceInCents)}
               </span>
             </div>
@@ -77,17 +77,25 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 px-6 py-14 sm:px-12 sm:py-20">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1 text-xs font-medium text-amber-400">
-            <Scissors className="h-3.5 w-3.5" />
+      <section className="relative overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950 px-6 py-14 sm:px-12 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgb(9 9 11 / 0.88) 0%, rgb(9 9 11 / 0.76) 54%, rgb(9 9 11 / 0.36) 100%), url('/Gemini_Generated_Image.jpeg')",
+          }}
+        />
+        <div className="relative z-10 max-w-2xl">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
+            <Scissors className="h-3 w-3" />
             Agendamento online em tempo real
           </span>
           <h1 className="mt-5 text-3xl font-bold tracking-tight text-zinc-50 sm:text-5xl">
             Seu corte no horário certo,{" "}
             <span className="text-amber-400">sem fila e sem espera.</span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
             Escolha o serviço, selecione seu barbeiro e reserve o melhor horário
             disponível em poucos cliques.
           </p>

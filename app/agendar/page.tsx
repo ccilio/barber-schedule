@@ -331,7 +331,7 @@ function AgendarContent() {
                     <span className="font-semibold text-zinc-100">
                       {service.name}
                     </span>
-                    <span className="text-sm font-bold text-amber-400">
+                    <span className="text-sm font-bold text-emerald-400">
                       {formatPrice(service.priceInCents)}
                     </span>
                   </div>
@@ -467,7 +467,7 @@ function AgendarContent() {
                 <>
                   <p className="font-medium text-zinc-200">
                     {selectedService.name} •{" "}
-                    <span className="text-amber-400">
+                    <span className="text-emerald-400">
                       {formatPrice(selectedService.priceInCents)}
                     </span>
                   </p>

@@ -25,7 +25,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-zinc-900 py-6 text-center text-xs text-zinc-500">
-          BarberSchedule • Sistema Full-Stack de Agendamento
+          Barber Shop - Sistema de Agendamento
         </footer>
       </body>
     </html>

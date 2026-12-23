@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import { Scissors } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -60,9 +59,6 @@ export default function LoginPage() {
     <div className="mx-auto flex max-w-md flex-col justify-center px-4 py-14">
       <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
-            <Scissors className="h-5 w-5" />
-          </div>
           <h1 className="text-2xl font-bold text-zinc-100">Entrar</h1>
           <p className="mt-1 text-sm text-zinc-400">
             Acesse sua conta para agendar ou gerenciar horários.

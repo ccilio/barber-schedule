@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { LogOut, Menu, Scissors, User, X } from "lucide-react";
+import { LogOut, Menu, User, X } from "lucide-react";
 
 interface SessionUser {
   userId: string;
@@ -55,6 +55,7 @@ export function Navbar() {
   }
 
   const isBarber = user?.role === "BARBER" || user?.role === "ADMIN";
+  const firstName = user?.name.trim().split(/\s+/)[0] ?? "";
 
   const navLinkClass = (href: string) =>
     `text-sm font-medium transition-colors ${
@@ -67,11 +68,15 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500 text-zinc-950">
-            <Scissors className="h-5 w-5" />
+          <span className="flex h-9 w-9 items-center justify-center">
+            <img
+              src="/barba.png"
+              alt="Barba"
+              className="h-7 w-7 object-contain"
+            />
           </span>
           <span className="text-lg font-bold tracking-tight text-zinc-100">
-            Barber<span className="text-amber-400">Schedule</span>
+            Barber<span className="text-amber-400"> Shop</span>
           </span>
         </Link>
 
@@ -107,7 +112,7 @@ export function Navbar() {
               <div className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-sm">
                 <User className="h-4 w-4 text-amber-400" />
                 <span className="max-w-[140px] truncate text-zinc-200">
-                  {user.name}
+                  {firstName ? `Olá, ${firstName}` : "Olá"}
                 </span>
                 <span className="rounded bg-zinc-800 px-1.5 py-0.5 text-[11px] font-medium text-amber-400">
                   {isBarber ? "Barbeiro" : "Cliente"}
@@ -179,7 +184,9 @@ export function Navbar() {
               {user ? (
                 <div className="flex items-center justify-between">
                   <div className="text-sm text-zinc-300">
-                    <p className="font-medium text-zinc-100">{user.name}</p>
+                    <p className="font-medium text-zinc-100">
+                      {firstName ? `Olá, ${firstName}` : "Olá"}
+                    </p>
                     <p className="text-xs text-zinc-400">{user.email}</p>
                   </div>
                   <button
