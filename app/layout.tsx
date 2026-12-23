@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "BarberSchedule — Agendamento Online para Barbearia",
+  title: "Barber Shop",
   description:
     "Agende cortes e barba online em segundos, com horários em tempo real e sem espera.",
 };
